@@ -6,8 +6,8 @@ class UserCommon(SQLModel):
     name: str
     email: EmailStr = Field(unique= True, index= True)
 
-class User(UserCommon):
-    id: str | None = Field(default_factory= lambda: str(uuid4()), primary_key= True)
+class User(UserCommon, table = True):
+    id: str = Field(default_factory= lambda: str(uuid4()), primary_key= True)
     hashed_password: str 
 
 class UserRegister(UserCommon):
