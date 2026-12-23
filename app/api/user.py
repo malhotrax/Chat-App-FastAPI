@@ -36,3 +36,4 @@ def register(user_register: UserRegister, session: SessionDep):
         "refresh_token": tokens["refresh_token"],
         "user": user_public
     }
+
