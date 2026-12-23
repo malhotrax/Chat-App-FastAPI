@@ -17,7 +17,9 @@ class UserRegister(UserCommon):
 class UserPublic(UserCommon):
     id: str
 
-
+class UpdateEmail(SQLModel):
+    email: EmailStr
+    
 class UserLogin(SQLModel):
     email: str
     password: str
