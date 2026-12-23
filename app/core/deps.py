@@ -11,7 +11,7 @@ from sqlmodel import select
 Authorization: Bearer Token
 """
 
-oauth_schema = OAuth2PasswordBearer("auth/login")
+oauth_schema = OAuth2PasswordBearer("/api/v1/auth/login")
 SessionDep = Annotated[Session, Depends(get_session)]
 
 def get_current_user(token: Annotated[str, Depends(oauth_schema)], session: SessionDep):
